@@ -42,25 +42,27 @@ to provide personalized career insights.
 
 ## Project Status
 
-Under development. As of 15 November 2026, the repository contains a working
+Under development. As of 3 December 2026, the repository contains a working
 resume PDF parser with contact, skill, education, experience, project, and
 certification extraction; a saved TF-IDF/LinearSVC job-category model and
 posting similarity index; and an initial, interpretable skill-gap comparison
 against the role-skill dataset. The saved model metrics are documented, but
 its original postings CSV is not checked in, so retraining requires supplying
-that dataset separately. The local resume and skill-gap CLI flows, the saved
-matcher artifact, and the model training path have automated tests.
+that dataset separately. On 3 December, the local resume and skill-gap CLI
+flows, saved matcher artifact, and temporary model-training path passed the
+7-test automated suite.
 
 Vanshika's Form 2 career-role matching milestone ended 10 November 2026. The
 repository has a TF-IDF/LinearSVC category predictor and posting similarity
 retriever; end-to-end validation against labelled resume/job matches and UI/API
 integration remain open. Her skill-gap sprint runs 1 November-5 December 2026.
-The skill-gap CLI checks the selected role's exact skill phrases against the
-resume text in addition to the general extractor vocabulary. This improves
-coverage while remaining transparent; paraphrases and scanned PDFs still need
-review/OCR. Career-readiness (scheduled 6-20 December) and final integration
+The skill-gap sprint is scheduled through 5 December. Its CLI checks selected
+role skill phrases against cleaned resume text in addition to the general
+extractor vocabulary. Representative-resume review and UI/API integration
+remain open. Career-readiness (scheduled 6-20 December) and final integration
 (scheduled 21 December-31 March) are future milestones, not complete as of
-today.
+today. See [Vanshika's progress and requirements status](VANSHIKA_PROGRESS_AS_OF_2026-12-03.md)
+for the form-by-form mapping.
 
 ### Run resume analysis
 
