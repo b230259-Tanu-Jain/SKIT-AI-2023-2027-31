@@ -1,6 +1,6 @@
 # Resume Intelligence - Vanshika Choudhary
 
-## Status as of 3 December 2026
+## Status as of 10 December 2026
 
 Implemented work in this folder as of this date:
 
@@ -15,13 +15,16 @@ Implemented work in this folder as of this date:
 - The Form 2 career-role matching milestone ended 10 November. The category
   predictor and posting similarity retriever are present; evaluation against
   labelled resume/job match judgments and application integration remain open.
-- Skill-gap analysis is scheduled 1 November-5 December and has an initial
+- The skill-gap sprint was scheduled 1 November-5 December and has an initial
   exact, normalized comparison implementation in `features/skill_gap/main.py`.
   The CLI now also checks exact phrases from the selected role against resume
   text, so it can match role skills outside the parser's general vocabulary.
+- Career-readiness work began on 6 December. An initial 80/20 required/preferred
+  skill coverage scoring CLI is implemented in `features/career_readiness/main.py`;
+  review and calibration on representative resumes remain in progress.
 - The module test suite exercises resume parsing, role-skill matching, model
-  training, and loading the checked-in matcher artifact. All 7 tests passed on
-  3 December 2026.
+  training, career-readiness scoring, and loading the checked-in matcher
+  artifact. See the repository progress note for the latest test result.
 
 Run from the project root:
 
