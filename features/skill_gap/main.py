@@ -14,7 +14,7 @@ import sys
 from typing import Iterable
 
 from features.resume_analysis.resume_parser import parse_resume
-from features.skill_gap.job_roles import load_job_role_skills
+from features.skill_gap.job_roles import find_job_role, load_job_role_skills
 
 
 def normalize_skill(skill: str) -> str:
@@ -76,18 +76,6 @@ def analyze_skill_gap(
     }
 
 
-def _find_role(roles, requested_role: str):
-    target = requested_role.casefold().strip()
-    exact = roles[roles["job_role"].str.casefold() == target]
-    if exact.empty:
-        choices = roles["job_role"].tolist()
-        suggestions = [role for role in choices if target in role.casefold()]
-        if not suggestions:
-            suggestions = choices[:10]
-        raise ValueError(f"Role '{requested_role}' not found. Example available roles: {', '.join(suggestions)}")
-    return exact.iloc[0]
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compare a PDF resume with a role in the WorkSphere skill dataset.")
     parser.add_argument("resume", help="Path to a text-based PDF resume")
@@ -97,7 +85,7 @@ def main() -> None:
 
     try:
         roles = load_job_role_skills(args.data)
-        role = _find_role(roles, args.role)
+        role = find_job_role(roles, args.role)
         profile = parse_resume(args.resume)
         result = {
             "job_role": role["job_role"],

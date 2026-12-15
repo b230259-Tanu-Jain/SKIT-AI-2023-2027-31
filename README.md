@@ -42,25 +42,27 @@ to provide personalized career insights.
 
 ## Project Status
 
-Under development. As of 15 November 2026, the repository contains a working
+Under development. As of 10 December 2026, the repository contains a working
 resume PDF parser with contact, skill, education, experience, project, and
 certification extraction; a saved TF-IDF/LinearSVC job-category model and
-posting similarity index; and an initial, interpretable skill-gap comparison
-against the role-skill dataset. The saved model metrics are documented, but
+posting similarity index; an interpretable skill-gap comparison; and an
+initial career-readiness score against role skills. The saved model metrics are documented, but
 its original postings CSV is not checked in, so retraining requires supplying
-that dataset separately. The local resume and skill-gap CLI flows, the saved
-matcher artifact, and the model training path have automated tests.
+that dataset separately. The resume, skill-gap, career-readiness, and matcher
+flows are covered by the automated test suite.
 
 Vanshika's Form 2 career-role matching milestone ended 10 November 2026. The
 repository has a TF-IDF/LinearSVC category predictor and posting similarity
 retriever; end-to-end validation against labelled resume/job matches and UI/API
-integration remain open. Her skill-gap sprint runs 1 November-5 December 2026.
-The skill-gap CLI checks the selected role's exact skill phrases against the
-resume text in addition to the general extractor vocabulary. This improves
-coverage while remaining transparent; paraphrases and scanned PDFs still need
-review/OCR. Career-readiness (scheduled 6-20 December) and final integration
-(scheduled 21 December-31 March) are future milestones, not complete as of
-today.
+integration remain open. Her skill-gap sprint was scheduled from 1 November
+through 5 December 2026; its CLI checks
+selected role skill phrases against cleaned resume text in addition to the
+general extractor vocabulary. The career-readiness sprint is scheduled
+6-20 December; an initial explainable scoring CLI is implemented and needs
+review/calibration on representative resumes. API/interface work and final
+system integration remain future milestones. See
+[Vanshika's progress and requirements status](VANSHIKA_PROGRESS_AS_OF_2026-12-10.md)
+for the form-by-form mapping.
 
 ### Run resume analysis
 
@@ -83,6 +85,13 @@ python -m features.resume_analysis.job_matcher recommend-resume \
   --limit 5
 ```
 
+### Calculate career readiness for a role
+
+```bash
+python -m features.career_readiness.main path/to/resume.pdf \
+  --role "Sr Human Resource Generalist"
+```
+
 Use a role name listed in `data/raw/job_role_skills.csv`. For model retraining
 and evaluation instructions, see
 [`features/resume_analysis/MODEL_TRAINING_GUIDE.md`](features/resume_analysis/MODEL_TRAINING_GUIDE.md).
@@ -95,5 +104,5 @@ From the project root, run:
 python3 -m unittest discover -s features/resume_analysis/tests -v
 ```
 
-This exercises resume extraction, skill-gap PDF-to-JSON output, temporary
-model training, and loading the checked-in matcher artifact.
+This exercises resume extraction, skill-gap and career-readiness PDF-to-JSON
+flows, temporary model training, and loading the checked-in matcher artifact.

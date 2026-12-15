@@ -34,3 +34,17 @@ def load_job_role_skills(file_path: str | Path) -> pd.DataFrame:
     dataset["required_skill_list"] = dataset["required_skills"].apply(_split_skills)
     dataset["preferred_skill_list"] = dataset["preferred_skills"].apply(_split_skills)
     return dataset.reset_index(drop=True)
+
+
+def find_job_role(dataset: pd.DataFrame, requested_role: str) -> pd.Series:
+    """Return an exact case-insensitive role match or a useful error."""
+    target = requested_role.casefold().strip()
+    matches = dataset["job_role"].str.casefold() == target
+    if matches.any():
+        return dataset.loc[matches].iloc[0]
+
+    choices = dataset["job_role"].tolist()
+    suggestions = [role for role in choices if target and target in role.casefold()]
+    if not suggestions:
+        suggestions = choices[:10]
+    raise ValueError(f"Role '{requested_role}' not found. Example available roles: {', '.join(suggestions)}")
