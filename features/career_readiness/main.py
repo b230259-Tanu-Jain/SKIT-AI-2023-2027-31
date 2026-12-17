@@ -40,21 +40,35 @@ def score_career_readiness(
     required_coverage = required_result["coverage_percent"]
     preferred_matches = len(preferred_result["matched"])
     preferred_total = len(preferred_result["matched"]) + len(preferred_result["missing"])
+    required_total = len(required_result["matched"]) + len(required_result["missing"])
     preferred_coverage = round(100 * preferred_matches / preferred_total, 1) if preferred_total else required_coverage
-    score = round(0.8 * required_coverage + 0.2 * preferred_coverage, 1)
+    if required_total and preferred_total:
+        score = round(0.8 * required_coverage + 0.2 * preferred_coverage, 1)
+        formula = "80% required-skill coverage + 20% preferred-skill coverage"
+    elif required_total:
+        score = required_coverage
+        formula = "Required-skill coverage supplies the complete score because no preferred skills are listed."
+    elif preferred_total:
+        score = preferred_coverage
+        formula = "Preferred-skill coverage supplies the complete score because no required skills are listed."
+    else:
+        score = 0.0
+        formula = "No role skills are listed, so a readiness score cannot be assessed."
 
     next_steps = [f"Add clear evidence for required skill: {skill}." for skill in required_result["missing"][:5]]
     next_steps.extend(
         f"Consider highlighting preferred skill: {skill}."
         for skill in preferred_result["missing"][:3]
     )
-    if not next_steps:
+    if not required_total and not preferred_total:
+        next_steps = ["No required or preferred skills are listed for this role; choose a role with skill requirements to calculate readiness."]
+    elif not next_steps:
         next_steps.append("Your resume text contains all listed skills for this role; review the evidence for accuracy and clarity.")
 
     return {
         "readiness_score": score,
         "score_scale": "0-100 heuristic points",
-        "formula": "80% required-skill coverage + 20% preferred-skill coverage",
+        "formula": formula,
         "components": {
             "required_skill_coverage_percent": required_coverage,
             "preferred_skill_coverage_percent": preferred_coverage,
