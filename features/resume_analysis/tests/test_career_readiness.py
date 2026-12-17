@@ -32,6 +32,20 @@ class CareerReadinessTests(unittest.TestCase):
         self.assertIn("SQL", result["next_steps"][0])
         self.assertIn("not a probability", result["limitation"])
 
+    def test_score_handles_roles_with_missing_skill_lists(self) -> None:
+        profile = {"skills": ["Python"], "clean_text": "Python"}
+
+        required_only = score_career_readiness(profile, ["Python", "SQL"])
+        preferred_only = score_career_readiness(profile, [], ["Python", "Docker"])
+        no_skills = score_career_readiness(profile, [], [])
+
+        self.assertEqual(required_only["readiness_score"], 50.0)
+        self.assertIn("Required-skill coverage supplies", required_only["formula"])
+        self.assertEqual(preferred_only["readiness_score"], 50.0)
+        self.assertIn("Preferred-skill coverage supplies", preferred_only["formula"])
+        self.assertEqual(no_skills["readiness_score"], 0.0)
+        self.assertIn("No required or preferred skills", no_skills["next_steps"][0])
+
     def test_pdf_career_readiness_cli_outputs_role_score(self) -> None:
         roles = load_job_role_skills(REPO_ROOT / "data/raw/job_role_skills.csv")
         role = roles.iloc[0]
