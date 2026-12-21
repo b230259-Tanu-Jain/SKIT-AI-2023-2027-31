@@ -1,6 +1,4 @@
 import pandas as pd
-
-
 RATING_COLUMNS = {
     "overall_rating": "Overall Rating",
     "work_life_balance": "Work-Life Balance",
