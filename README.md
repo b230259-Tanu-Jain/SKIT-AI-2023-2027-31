@@ -130,6 +130,11 @@ python3 -m unittest discover -s features/resume_analysis/tests -v
 
 This exercises resume extraction, skill-gap and career-readiness PDF-to-JSON
 flows, temporary model training, and loading the checked-in matcher artifact.
-The FastAPI integration has not yet been included in this suite. For the
-current integration status and next validation steps, see the
+The API route checks are run with:
+
+```bash
+python -m unittest backend.test_api -v
+```
+
+For the current integration status and next work, see the
 [24 December update](VANSHIKA_PROGRESS_AS_OF_2026-12-24.md).
