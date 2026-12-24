@@ -39,38 +39,32 @@ errors are returned as a client validation response.
 
 ## Verification status
 
-The existing feature suite was last recorded as **10 tests passed on 17
-December 2026** in the preceding progress note. This checkpoint did not
-re-run that suite or exercise the new API routes.
+Dependencies were installed into the project `.venv` on 24 December 2026. The
+feature suite passed **10 tests**, and the API suite passed **8 tests**. The
+API checks generated a temporary text PDF and exercised health, resume
+extraction, recommendations, skill-gap, readiness, and invalid-input behavior.
+Together, the two suites report **18 passing tests**. PyMuPDF emitted a SWIG
+deprecation warning after the test run; it did not fail a test. I also started
+Uvicorn and confirmed `GET /api/health` returned HTTP 200 with status `ok`.
 
-I attempted to install the API dependencies in the current execution
-environment, but its Python user install path (`~/Library/Python`) is outside
-the writable sandbox. The install was blocked, and FastAPI is unavailable in
-that environment. That is an environment permission limit, not a passed API
-test. Install into a project virtual environment on the development Mac using
-the commands in the README, then verify:
+Re-run both suites from the project root with the project environment active:
 
 ```bash
-python -m pip install -r backend/requirement.txt
-python3 -m unittest discover -s features/resume_analysis/tests -v
-uvicorn backend.main:app --reload
+.venv/bin/python -m unittest discover -s features/resume_analysis/tests -v
+.venv/bin/python -m unittest backend.test_api -v
 ```
 
-With Uvicorn running, open `/docs`, call `GET /api/health`, and try each
-multipart route with a text-based PDF and an exact role name from
-`data/raw/job_role_skills.csv`. End-to-end UI testing remains pending until
-the React app is connected.
+To launch the API manually, run `.venv/bin/uvicorn backend.main:app --reload`.
+End-to-end UI testing remains pending until the React app is connected.
 
 ## Next integration work
 
-1. Install dependencies in the project virtual environment and exercise every
-   API route using valid and invalid PDF inputs.
-2. Connect the React screens to the API and handle loading, validation, and
+1. Connect the React screens to the API and handle loading, validation, and
    error responses.
-3. Review recommendation and extraction quality with consented, representative
+2. Review recommendation and extraction quality with consented, representative
    resumes and role postings; keep evaluation results separate from classifier
    accuracy.
-4. Decide whether the project needs persistent user profiles, authentication,
+3. Decide whether the project needs persistent user profiles, authentication,
    and OCR before deployment, then implement and document those requirements.
 
 For the earlier Form 2 requirement mapping, see
